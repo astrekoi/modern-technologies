@@ -1,0 +1,36 @@
+<Window x:Class="WpfApplicationPolygon.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Application Polygon" Height="450" Width="800">
+    <Canvas Height="400" Width="760">
+        
+        <Polygon Points="10,110 60,10 110,110"
+                 Fill="Blue" />
+
+        <Polygon Points="10,110 60,10 110,110"
+                 Fill="Blue"
+                 Stroke="Black" StrokeThickness="4"
+                 Canvas.Top="150" />
+
+        <Polygon Points="10,110 110,110 110,10"
+                 Fill="Blue"
+                 Canvas.Left="150" />
+
+        <Polygon Points="10,110 110,110 110,10"
+                 Stroke="Black" StrokeThickness="4"
+                 Canvas.Left="150" Canvas.Top="150" />
+
+        <Polygon Fill="LightYellow" 
+                 Stroke="Black" StrokeThickness="3" 
+                 FillRule="EvenOdd" 
+                 Canvas.Left="300" Canvas.Top="10"
+                 Points="50.0,10.0 58.8167787843871,37.864745084375784 88.04226065180615,37.6393202250021 64.2658477444273,54.63525491562421 73.51141009169893,82.36067977499789 50.0,65.0 26.48858990830108,82.36067977499789 35.734152255572695,54.635254915624216 11.957739348193854,37.63932022500211 41.1832212156129,37.86474508437579" />
+
+        <Polygon Fill="LightGreen" 
+                 Stroke="Black" StrokeThickness="3" 
+                 FillRule="Nonzero" 
+                 Canvas.Left="300" Canvas.Top="150"
+                 Points="50.0,10.0 58.8167787843871,37.864745084375784 88.04226065180615,37.6393202250021 64.2658477444273,54.63525491562421 73.51141009169893,82.36067977499789 50.0,65.0 26.48858990830108,82.36067977499789 35.734152255572695,54.635254915624216 11.957739348193854,37.63932022500211 41.1832212156129,37.86474508437579" />
+
+    </Canvas>
+</Window>

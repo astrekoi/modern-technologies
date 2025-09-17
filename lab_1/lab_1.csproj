@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>lab_1</RootNamespace>
+    <AssemblyName>lab_1</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="watermark.jpg" />
+    <None Remove="Data\XMLData.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="watermark.jpg" />
+    <Content Include="Data\XMLData.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+﻿<Window x:Class="WpfNav.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfNav"
+        mc:Ignorable="d"
+        Title="Навигационное приложение" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ToolBar Grid.Row="0">
+            <Button Name="btnBack" Content="Назад" Click="btnBack_Click"/>
+            <Button Name="btnForward" Content="Вперед" Click="btnForward_Click"/>
+            <Separator/>
+            <Button Name="btnPage1" Content="Страница 1" Click="btnPage1_Click"/>
+            <Button Name="btnPage2" Content="Страница 2" Click="btnPage2_Click"/>
+        </ToolBar>
+
+        <Frame Name="mainFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>

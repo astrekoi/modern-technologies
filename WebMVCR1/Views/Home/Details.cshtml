@@ -1,0 +1,106 @@
+@model WebMVCR1.Models.Person
+
+@{
+  ViewData["Title"] = "Детали персоны";
+}
+
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-header bg-info text-white">
+      <h4 class="mb-0">
+        <i class="fas fa-user"></i>
+        Подробная информация о персоне #@Model.Id
+      </h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-8">
+          <dl class="row">
+            <dt class="col-sm-3">ID:</dt>
+            <dd class="col-sm-9">#@Model.Id</dd>
+
+            <dt class="col-sm-3">Имя:</dt>
+            <dd class="col-sm-9">@Model.FirstName</dd>
+
+            <dt class="col-sm-3">Фамилия:</dt>
+            <dd class="col-sm-9">@Model.LastName</dd>
+
+            <dt class="col-sm-3">Полное имя:</dt>
+            <dd class="col-sm-9"><strong>@Model.Name</strong></dd>
+
+            @if (Model.Age != null)
+            {
+              <dt class="col-sm-3">Возраст:</dt>
+              <dd class="col-sm-9">@Model.Age.Value лет</dd>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.Phone))
+            {
+              <dt class="col-sm-3">Телефон:</dt>
+              <dd class="col-sm-9"><a href="tel:@Model.Phone">@Model.Phone</a></dd>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.Email))
+            {
+              <dt class="col-sm-3">Email:</dt>
+              <dd class="col-sm-9"><a href="mailto:@Model.Email">@Model.Email</a></dd>
+            }
+          </dl>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="bg-light p-4 rounded">
+            <i class="fas fa-user-circle fa-5x text-info mb-3"></i>
+            <h5>@Model.Name</h5>
+            <p class="text-muted">Персона #@Model.Id</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-center">
+      <div class="btn-group" role="group">
+        @Html.ActionLink("✏️ Редактировать", "Edit", "Home", new { id = Model.Id }, new { @class = "btn btn-warning" })
+        @Html.ActionLink("🗑️ Удалить", "Delete", "Home", new { id = Model.Id }, new { @class = "btn btn-danger" })
+        @Html.ActionLink("↩️ Назад к списку", "OutputData", "Home", null, new { @class = "btn btn-secondary" })
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card {
+    border-radius: 15px;
+  }
+
+  .card-header {
+    border-radius: 15px 15px 0 0 !important;
+  }
+
+  dl.row {
+    margin-bottom: 0;
+  }
+
+  dt.col-sm-3 {
+    font-weight: 600;
+  }
+
+  dd.col-sm-9 {
+    margin-bottom: 1rem;
+  }
+
+  .btn-group .btn {
+    min-width: 150px;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-group .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @@media (max-width: 768px) {
+    .btn-group .btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

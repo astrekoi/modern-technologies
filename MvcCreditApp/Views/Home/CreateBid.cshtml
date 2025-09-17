@@ -1,0 +1,104 @@
+﻿@{
+  ViewData["Title"] = "Подать заявку";
+}
+
+<h2>Подача заявки на кредит</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <h3>Существующие заявки</h3>
+    @if (ViewBag.Bids != null && ((System.Collections.IList)ViewBag.Bids).Count > 0)
+    {
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Имя</th>
+            <th>Тип кредита</th>
+            <th>Дата подачи</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var bid in ViewBag.Bids)
+          {
+            <tr>
+              <td>@bid.Name</td>
+              <td>@bid.CreditHead</td>
+              <td>@bid.bidDate.ToString("dd.MM.yyyy HH:mm")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    else
+    {
+      <div class="alert alert-info">
+        Заявок пока нет. Вы можете стать первым!
+      </div>
+    }
+  </div>
+
+  <div class="col-md-6">
+    <h3>Форма подачи заявки</h3>
+    @using (Html.BeginForm("CreateBid", "Home", FormMethod.Post, new
+    {
+      @class = "needs-validation",
+      novalidate =
+        "novalidate"
+    }))
+    {
+      <div class="form-group mb-3">
+        <label for="Name" class="form-label">Введите своё имя:</label>
+        <input type="text" name="Name" id="Name" class="form-control" required minlength="2" maxlength="100"
+          placeholder="Ваше полное имя" />
+        <div class="invalid-feedback">
+          Пожалуйста, введите ваше имя (от 2 до 100 символов).
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="CreditHead" class="form-label">Тип кредита:</label>
+        <select name="CreditHead" id="CreditHead" class="form-select" required>
+          <option value="">-- Выберите тип кредита --</option>
+          @if (ViewBag.Credits != null)
+          {
+            @foreach (var cr in ViewBag.Credits)
+            {
+              <option value="@cr.Head">@cr.Head</option>
+            }
+          }
+        </select>
+        <div class="invalid-feedback">
+          Пожалуйста, выберите тип кредита.
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary ms-2">Отмена</a>
+      </div>
+    }
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+
+  <script>
+    // Bootstrap validation
+    (function () {
+      'use strict';
+      window.addEventListener('load', function () {
+        var forms = document.getElementsByClassName('needs-validation');
+        var validation = Array.prototype.filter.call(forms, function (form) {
+          form.addEventListener('submit', function (event) {
+            if (form.checkValidity() === false) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+          }, false);
+        });
+      }, false);
+    })();
+  </script>
+}

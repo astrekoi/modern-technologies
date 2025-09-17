@@ -1,0 +1,27 @@
+﻿@model ErrorViewModel
+@{
+  ViewData["Title"] = "Ошибка";
+}
+
+<h1 class="text-danger">Ошибка.</h1>
+<h2 class="text-danger">Произошла ошибка при обработке вашего запроса.</h2>
+
+@if (Model.ShowRequestId)
+{
+  <p>
+    <strong>ID запроса:</strong> <code>@Model.RequestId</code>
+  </p>
+}
+
+<h3>Пути решения проблемы</h3>
+<ul>
+  <li>Проверьте правильность введённых данных</li>
+  <li>Попробуйте перезагрузить страницу</li>
+  <li>Обратитесь к администратору системы</li>
+</ul>
+
+<p>
+  <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+    Вернуться на главную
+  </a>
+</p>

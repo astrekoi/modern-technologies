@@ -1,0 +1,220 @@
+@model WebMVCR1.Models.Person
+
+@{
+  ViewData["Title"] = "Редактирование персоны";
+}
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">
+            <i class="fas fa-user-edit"></i>
+            Редактирование персоны #@Model.Id
+          </h4>
+        </div>
+        <div class="card-body">
+          @if (!ViewData.ModelState.IsValid)
+          {
+            <div class="alert alert-danger">
+              <h6><i class="fas fa-exclamation-triangle"></i> Пожалуйста, исправьте следующие ошибки:</h6>
+              @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+            </div>
+          }
+
+          @using (Html.BeginForm("Edit", "Home", FormMethod.Post, new
+          {
+            @class = "needs-validation",
+            novalidate = "novalidate"
+          }))
+          {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+
+            <div class="form-group mb-3">
+              @Html.LabelFor(m => m.FirstName, new { @class = "form-label" })
+              @Html.TextBoxFor(m => m.FirstName, new {
+              @class = "form-control" + (ViewData.ModelState["FirstName"]?.Errors.Count > 0 ? " is-invalid" : ""),
+                        placeholder = "Введите имя",
+                        required = "required"
+                        })
+            @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "invalid-feedback" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.LastName, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.LastName, new {
+                        @class = "form-control" + (ViewData.ModelState["LastName"]?.Errors.Count > 0 ? " is-invalid" : ""),
+                        placeholder = "Введите фамилию",
+                        required = "required"
+                        })
+            @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "invalid-feedback" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Age, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Age, new {
+                        @class = "form-control" + (ViewData.ModelState["Age"]?.Errors.Count > 0 ? " is-invalid" : ""),
+                        placeholder = "Введите возраст (необязательно)",
+                        type = "number",
+                        min = "1",
+                        max = "150"
+                        })
+            @Html.ValidationMessageFor(m => m.Age, "", new { @class = "invalid-feedback" })
+          </div>
+
+          <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Phone, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Phone, new {
+                        @class = "form-control" + (ViewData.ModelState["Phone"]?.Errors.Count > 0 ? " is-invalid" : ""),
+                        placeholder = "+7 (999) 123-45-67",
+                        type = "tel"
+                        })
+            @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "invalid-feedback" })
+          </div>
+
+          <div class="form-group mb-4">
+            @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Email, new {
+                        @class = "form-control" + (ViewData.ModelState["Email"]?.Errors.Count > 0 ? " is-invalid" : ""),
+                        placeholder = "example@domain.com",
+                        type = "email"
+                        })
+            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "invalid-feedback" })
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-warning btn-lg">
+              <i class="fas fa-save"></i> Сохранить изменения
+            </button>
+            @Html.ActionLink("Отмена", "OutputData", "Home", null, new { @class = "btn btn-secondary" })
+          </div>
+                    }
+        </div>
+        <div class="card-footer text-muted text-center">
+          <small>
+            <i class="fas fa-info-circle"></i>
+            Редактируете данные персоны #@Model.Id - @Model.Name
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Клиентская валидация формы
+  (function () {
+    'use strict';
+    window.addEventListener('load', function () {
+      var forms = document.getElementsByClassName('needs-validation');
+      var validation = Array.prototype.filter.call(forms, function (form) {
+        form.addEventListener('submit', function (event) {
+          if (form.checkValidity() === false) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    }, false);
+  })();
+
+  // Улучшенная интерактивность
+  document.addEventListener('DOMContentLoaded', function () {
+    // Добавляем анимацию при фокусе на поля
+    const formControls = document.querySelectorAll('.form-control');
+    formControls.forEach(function (control) {
+      control.addEventListener('focus', function () {
+        this.parentNode.classList.add('focused');
+      });
+
+      control.addEventListener('blur', function () {
+        if (!this.value) {
+          this.parentNode.classList.remove('focused');
+        }
+      });
+    });
+
+    // Подтверждение при отмене изменений
+    const cancelBtn = document.querySelector('a[href*="OutputData"]');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function (e) {
+        const hasChanges = Array.from(formControls).some(control =>
+          control.value !== control.defaultValue);
+
+        if (hasChanges) {
+          if (!confirm('У вас есть несохраненные изменения. Вы действительно хотите покинуть страницу?')) {
+            e.preventDefault();
+          }
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  .card {
+    border: none;
+    border-radius: 15px;
+  }
+
+  .card-header {
+    border-radius: 15px 15px 0 0 !important;
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%) !important;
+  }
+
+  .form-group.focused .form-label {
+    color: #ffc107;
+    font-weight: 600;
+    transform: scale(0.95);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+    transform: translateY(-1px);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .btn-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+  }
+
+  .alert-danger {
+    border-left: 4px solid #dc3545;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+  }
+
+  .invalid-feedback {
+    display: block;
+  }
+
+  .card-footer {
+    background-color: #f8f9fa;
+    border-radius: 0 0 15px 15px;
+  }
+
+  @@media (max-width: 768px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .btn-lg {
+      font-size: 1rem;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+</style>

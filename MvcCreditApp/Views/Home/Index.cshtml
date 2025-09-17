@@ -1,0 +1,86 @@
+﻿@{
+  ViewData["Title"] = "Главная страница";
+}
+
+<div class="text-center">
+  <h1 class="display-4">Добро пожаловать в кредитное приложение</h1>
+  <p>Здесь вы можете ознакомиться с нашими кредитными программами и подать заявку.</p>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <h3>Программы кредитования</h3>
+    @if (ViewBag.Credits != null && ((System.Collections.IList)ViewBag.Credits).Count > 0)
+    {
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Тип кредита</th>
+            <th>Период кредитования (лет)</th>
+            <th>Максимальная сумма (руб.)</th>
+            <th>Ставка %</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var c in ViewBag.Credits)
+          {
+            <tr>
+              <td>@c.Head</td>
+              <td>@c.Period</td>
+              <td>@c.Sum.ToString("N0")</td>
+              <td>@c.Procent %</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p>
+        <a asp-controller="Home" asp-action="CreateBid" class="btn btn-primary">
+          Подать заявку на получение кредита &raquo;
+        </a>
+      </p>
+    }
+    else
+    {
+      <div class="alert alert-warning">
+        <h4>База данных пуста</h4>
+        <p>Кредитные программы не найдены. Проверьте подключение к базе данных.</p>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-md-6">
+    <h5>Просмотр заявителей по кредиту</h5>
+    <div id="results">
+      <form data-ajax="true" data-ajax-url="/Home/BidSearch" data-ajax-update="#results" data-ajax-mode="after"
+        data-ajax-begin="funBegin" data-ajax-success="funSuccess" data-ajax-complete="funComplete">
+        <div class="input-group">
+          <input type="text" name="name" class="form-control" placeholder="Введите тип кредита" />
+          <div class="input-group-append">
+            <input type="submit" value="Поиск" class="btn btn-secondary" />
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ajax-unobtrusive/3.2.6/jquery.unobtrusive-ajax.js"
+    integrity="sha256-v2nySZafnswY87um3ymbg7p9f766IQspC5oqaqZVX2c=" crossorigin="anonymous"></script>
+
+  <script>
+    function funBegin() {
+      console.log("Начинаем AJAX запрос");
+    }
+
+    function funSuccess(data) {
+      console.log("Запрос выполнен успешно", data);
+    }
+
+    function funComplete(request, status) {
+      console.log("Статус запроса:", status);
+    }
+  </script>
+}

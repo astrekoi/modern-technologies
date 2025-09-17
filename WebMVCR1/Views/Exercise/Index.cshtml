@@ -1,0 +1,126 @@
+@{
+    ViewData["Title"] = "Все упражнения";
+}
+
+<div class="container mt-4">
+    <div class="jumbotron bg-gradient-primary text-white text-center">
+        <h1 class="display-4">
+            <i class="fas fa-graduation-cap"></i>
+            Упражнения ASP.NET MVC
+        </h1>
+        <p class="lead">Полный набор практических упражнений из руководства</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-play-circle"></i>
+                        Лабораторная работа 1
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">Введение в ASP.NET MVC</h6>
+                    <p class="card-text">Основы создания контроллеров, работа с параметрами и моделями.</p>
+                    <ul class="list-unstyled">
+                        <li>@Html.ActionLink("1.1 Простой контроллер", "Lab1Ex1", "Exercise", null, new { @class = "btn btn-outline-primary btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("1.2 Параметры контроллера", "Lab1Ex2", "Exercise", new { name = "Студент" }, new { @class = "btn btn-outline-primary btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("1.3 Модель и контроллер", "Lab1Ex3", "Exercise", new { name = "Разработчик" }, new { @class = "btn btn-outline-primary btn-sm mb-1" })</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-code"></i>
+                        Лабораторная работа 2
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">Основы языка C#</h6>
+                    <p class="card-text">Изучение синтаксиса C#, типов данных, структур управления.</p>
+                    <ul class="list-unstyled">
+                        <li>@Html.ActionLink("2.1 Перечисления (enum)", "Lab2Ex1", "Exercise", null, new { @class = "btn btn-outline-success btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("2.2 Структуры (struct)", "Lab2Ex2", "Exercise", null, new { @class = "btn btn-outline-success btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("2.3 Условия (if-else)", "Lab2Ex3", "Exercise", new { experience = 8 }, new { @class = "btn btn-outline-success btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("2.4 Циклы (do-while)", "Lab2Ex4", "Exercise", new { start = 0, end = 4 }, new { @class = "btn btn-outline-success btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("2.5 Методы с out", "Lab2Ex5", "Exercise", new { number = 12 }, new { @class = "btn btn-outline-success btn-sm mb-1" })</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shapes"></i>
+                        Лабораторная работа 3
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">ООП и геометрические фигуры</h6>
+                    <p class="card-text">Классы, наследование, полиморфизм, коллекции.</p>
+                    <ul class="list-unstyled">
+                        <li>@Html.ActionLink("3.1 Создание классов", "Lab3Ex1", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("3.2 Полиморфизм", "Lab3Ex2", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("3.3 Коллекция окружностей", "Lab3Ex3", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })</li>
+                        <li>@Html.ActionLink("3.4 Коллекция треугольников", "Lab3Ex4", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star"></i>
+                        Комплексные упражнения
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">Все возможности вместе</h6>
+                    <p class="card-text">Демонстрация всех изученных возможностей языка C#.</p>
+                    <div class="text-center">
+                        @Html.ActionLink("🎯 Все возможности C#", "AllCSharpFeatures", "Exercise", null, new { @class = "btn btn-warning btn-lg" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-info-circle"></i>
+                    Инструкции по использованию
+                </h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Как пользоваться упражнениями:</h6>
+                        <ol>
+                            <li>Выберите интересующее вас упражнение</li>
+                            <li>Изучите результат выполнения кода</li>
+                            <li>Посмотрите исходный код примера</li>
+                            <li>Попробуйте изменить параметры</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Что изучается в каждой работе:</h6>
+                        <ul>
+                            <li><strong>Работа 1:</strong> Основы MVC архитектуры</li>
+                            <li><strong>Работа 2:</strong> Синтаксис и возможности C#</li>
+                            <li><strong>Работа 3:</strong> Объектно-ориентированное программирование</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

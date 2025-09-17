@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Главная страница";
+}
+
+<div class="jumbotron bg-primary text-white text-center">
+    <h1 class="display-4">
+        <i class="fas fa-code"></i>
+        @ViewBag.Greeting!
+    </h1>
+    <p class="lead">@ViewBag.ExtendedGreeting</p>
+    <p class="lead">Спасибо, что зашли и @ViewData["Mes"]!</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100 border-primary">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    <i class="fas fa-graduation-cap text-primary"></i>
+                    Упражнения по C#
+                </h5>
+                <p class="card-text">Изучите основы языка программирования C# через практические упражнения</p>
+                <div class="mb-3">
+                    @Html.ActionLink("Перечисления", "Lab2Ex1", "Exercise", null, new { @class = "btn btn-outline-primary btn-sm mb-1" })
+                    @Html.ActionLink("Структуры", "Lab2Ex2", "Exercise", null, new { @class = "btn btn-outline-primary btn-sm mb-1" })
+                    @Html.ActionLink("Классы", "Lab3Ex1", "Exercise", null, new { @class = "btn btn-outline-primary btn-sm mb-1" })
+                </div>
+                @Html.ActionLink("Все упражнения по C#", "AllCSharpFeatures", "Exercise", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    <i class="fas fa-users text-success"></i>
+                    Управление персонами
+                </h5>
+                <p class="card-text">Демонстрация работы с формами, моделями и базой данных</p>
+                <p class="text-muted">
+                    <small>
+                        <i class="fas fa-database"></i>
+                        В базе: <strong>@ViewBag.PersonCount</strong> персон
+                    </small>
+                </p>
+                <div class="btn-group-vertical d-block">
+                    @Html.ActionLink("Добавить персону", "InputData", "Home", null, new { @class = "btn btn-success mb-2" })
+                    @Html.ActionLink("Просмотреть список", "OutputData", "Home", null, new { @class = "btn btn-outline-success" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 border-info">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    <i class="fas fa-shapes text-info"></i>
+                    Геометрические фигуры
+                </h5>
+                <p class="card-text">Изучение ООП: полиморфизм, наследование, интерфейсы</p>
+                <div class="mb-3">
+                    @Html.ActionLink("Окружности", "Lab3Ex3", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })
+                    @Html.ActionLink("Треугольники", "Lab3Ex4", "Exercise", null, new { @class = "btn btn-outline-info btn-sm mb-1" })
+                </div>
+                @Html.ActionLink("Полиморфизм", "Lab3Ex2", "Exercise", null, new { @class = "btn btn-info" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-info-circle"></i>
+                О проекте
+            </h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">
+                Это учебное приложение ASP.NET Core MVC демонстрирует все упражнения из руководства по разработке веб-приложений.
+                Здесь представлены практические примеры работы с:
+            </p>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success"></i> Контроллерами и представлениями</li>
+                        <li><i class="fas fa-check text-success"></i> Моделями и репозиториями</li>
+                        <li><i class="fas fa-check text-success"></i> Формами и валидацией</li>
+                        <li><i class="fas fa-check text-success"></i> Маршрутизацией</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success"></i> ООП в C#</li>
+                        <li><i class="fas fa-check text-success"></i> Коллекциями и LINQ</li>
+                        <li><i class="fas fa-check text-success"></i> Обработкой исключений</li>
+                        <li><i class="fas fa-check text-success"></i> Bootstrap стилизацией</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.08);
+    }
+
+    .btn-group-vertical .btn {
+        margin-bottom: 0.5rem;
+    }
+
+    .btn-group-vertical .btn:last-child {
+        margin-bottom: 0;
+    }
+</style>

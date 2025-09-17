@@ -1,0 +1,248 @@
+﻿@page "{handler?}"
+@model WebAppCoreProduct.Pages.ProductModel
+
+<div style="max-width: 800px; margin: 0 auto;">
+  <h2>🛒 Калькулятор скидок для товаров</h2>
+
+  <p style="margin-bottom: 30px; color: #666;">
+    Выберите тип скидки и заполните необходимые поля для расчета итоговой стоимости товара.
+  </p>
+
+  <form method="post">
+    <!-- Общие поля для всех типов скидок -->
+    <div class="form-section">
+      <h4>📝 Основная информация о товаре</h4>
+      <div class="form-group">
+        <label for="name">Название товара:</label>
+        <input type="text" name="name" id="name" placeholder="Введите название товара" value="
+          @Model.Product?.Name" required class="form-input" />
+      </div>
+
+      <div class="form-group">
+        <label for="price">Цена за единицу (руб.):</label>
+        <input type="number" name="price" id="price" min="0.01" step="0.01" placeholder="0.00"
+          value="@Model.Product?.Price" required class="form-input" />
+      </div>
+    </div>
+
+    <!-- Стандартная скидка 18% -->
+    <div class="discount-section">
+      <h4>📊 Стандартная скидка (18%)</h4>
+      <p class="section-description">
+        Фиксированная скидка 18% применяется автоматически без дополнительных условий.
+      </p>
+      <input type="submit" class="btn btn-primary" value="Рассчитать стандартную скидку" />
+    </div>
+
+    <!-- Персональная скидка -->
+    <div class="discount-section">
+      <h4>🎯 Персональная скидка</h4>
+      <p class="section-description">
+        Укажите индивидуальный размер скидки для данного товара.
+      </p>
+      <div class="form-group">
+        <label for="discount">Размер скидки (%):</label>
+        <input type="number" name="discount" id="discount" min="0" max="100" value="10" class="
+          form-input" />
+        <small class="form-hint">Введите значение от 0 до 100</small>
+      </div>
+      <input type="submit" asp-page-handler="PersonalDiscount" class="btn btn-info"
+        value="Рассчитать персональную скидку" />
+    </div>
+
+    <!-- Оптовая скидка -->
+    <div class="discount-section">
+      <h4>📦 Оптовая скидка</h4>
+      <p class="section-description">
+        Скидка зависит от количества товара. Чем больше количество, тем выше скидка.
+      </p>
+      <div class="form-group">
+        <label for="quantity">Количество товара (шт.):</label>
+        <input type="number" name="quantity" id="quantity" min="1" value="1" class="form-input" />
+      </div>
+      <div class="bulk-discount-info">
+        <h5>Размеры оптовых скидок:</h5>
+        <ul>
+          <li>1-9 шт. → 5% скидка</li>
+          <li>10-19 шт. → 10% скидка</li>
+          <li>20-49 шт. → 15% скидка</li>
+          <li>50-99 шт. → 20% скидка</li>
+          <li>100+ шт. → 25% скидка</li>
+        </ul>
+      </div>
+      <input type="submit" asp-page-handler="BulkDiscount" class="btn btn-success" value="Рассчитать оптовую
+        скидку" />
+    </div>
+  </form>
+
+  <!-- Результат расчетов -->
+  @if (!string.IsNullOrEmpty(Model.MessageRezult))
+  {
+    <div class="result-section">
+      <h4>💡 Результат расчета</h4>
+      <div class="result-content">
+        @{
+          var lines = Model.MessageRezult.Split('\n');
+          foreach (var line in lines)
+          {
+            <p>@Html.Raw(line)</p>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<style>
+  .form-section {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #007bff;
+  }
+
+  .discount-section {
+    background-color: #ffffff;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .discount-section:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #495057;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+
+  .form-hint {
+    display: block;
+    color: #6c757d;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  .section-description {
+    color: #666;
+    font-style: italic;
+    margin: 10px 0;
+  }
+
+  .bulk-discount-info {
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+  }
+
+  .bulk-discount-info h5 {
+    margin: 0 0 10px 0;
+    color: #495057;
+  }
+
+  .bulk-discount-info ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .bulk-discount-info li {
+    margin: 5px 0;
+    color: #495057;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px 5px 0 0;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+  }
+
+  .btn-info {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  .btn-info:hover {
+    background-color: #117a8b;
+    transform: translateY(-1px);
+  }
+
+  .btn-success {
+    background-color: #28a745;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background-color: #1e7e34;
+    transform: translateY(-1px);
+  }
+
+  .result-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .result-section h4 {
+    margin: 0 0 15px 0;
+    font-size: 1.3em;
+  }
+
+  .result-content {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .result-content p {
+    margin: 8px 0;
+    line-height: 1.6;
+    font-size: 14px;
+  }
+</style>"

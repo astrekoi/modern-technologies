@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebMVCR1 Упражнения</title>
+
+    <!-- Bootstrap CSS из CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome из CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Локальные стили -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                @Html.ActionLink("WebMVCR1 - Упражнения ASP.NET MVC", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            @Html.ActionLink("Главная", "Index", "Home", null, new { @class = "nav-link text-dark" })
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="exercisesDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-graduation-cap"></i> Упражнения
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="exercisesDropdown">
+                                <li><h6 class="dropdown-header">Лабораторная работа 1</h6></li>
+                                <li>@Html.ActionLink("1.1 Простой контроллер", "Lab1Ex1", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("1.2 Параметры", "Lab1Ex2", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("1.3 Модель", "Lab1Ex3", "Exercise", null, new { @class = "dropdown-item" })</li>
+
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">Лабораторная работа 2</h6></li>
+                                <li>@Html.ActionLink("2.1 Перечисления", "Lab2Ex1", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("2.2 Структуры", "Lab2Ex2", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("2.3 Условия", "Lab2Ex3", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("2.4 Циклы", "Lab2Ex4", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("2.5 Методы out", "Lab2Ex5", "Exercise", null, new { @class = "dropdown-item" })</li>
+
+                                <li><hr class="dropdown-divider"></li>
+                                <li><h6 class="dropdown-header">Лабораторная работа 3</h6></li>
+                                <li>@Html.ActionLink("3.1 Классы", "Lab3Ex1", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("3.2 Полиморфизм", "Lab3Ex2", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("3.3 Коллекции Окружностей", "Lab3Ex3", "Exercise", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("3.4 Коллекции Треугольников", "Lab3Ex4", "Exercise", null, new { @class = "dropdown-item" })</li>
+
+                                <li><hr class="dropdown-divider"></li>
+                                <li>@Html.ActionLink("🎯 Все возможности C#", "AllCSharpFeatures", "Exercise", null, new { @class = "dropdown-item text-primary fw-bold" })</li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-dark" href="#" id="personDropdown" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-users"></i> Управление персонами
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="personDropdown">
+                                <li>@Html.ActionLink("Добавить персону", "InputData", "Home", null, new { @class = "dropdown-item" })</li>
+                                <li>@Html.ActionLink("Список персон", "OutputData", "Home", null, new { @class = "dropdown-item" })</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container-fluid">
+            &copy; 2025 - WebMVCR1 - Демонстрация упражнений ASP.NET MVC
+        </div>
+    </footer>
+
+    <!-- JavaScript из CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Локальные скрипты -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

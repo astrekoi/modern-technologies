@@ -1,0 +1,90 @@
+<Window x:Class="prac_7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Практическое занятие 7 - Словари ресурсов" 
+        Height="600" 
+        Width="800"
+        Background="{StaticResource gradientStyle}">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок приложения -->
+        <TextBlock Grid.Row="0" 
+                   Text="Демонстрация использования словарей ресурсов в WPF"
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,10,0,20"
+                   Foreground="White"/>
+
+        <!-- Основная область -->
+        <StackPanel Grid.Row="1" Margin="20">
+
+            <!-- Текстовое поле с применением стиля из словаря -->
+            <Label Content="Текстовое поле со стилем из словаря ресурсов:" 
+                   FontWeight="Bold" 
+                   Foreground="White"/>
+            <TextBox Name="txtInput" 
+                     MinHeight="23" 
+                     Margin="0,5,0,15"
+                     Text="Наведите мышь или установите фокус для изменения стиля"/>
+
+            <!-- Кнопки для демонстрации -->
+            <Label Content="Кнопки:" 
+                   FontWeight="Bold" 
+                   Foreground="White" 
+                   Margin="0,10,0,5"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                <!-- Обычная кнопка -->
+                <Button Name="btnNormal" 
+                        Content="Обычная кнопка" 
+                        Width="150" 
+                        Height="35" 
+                        Margin="0,0,10,0"/>
+
+                <!-- Кнопка с пользовательским шаблоном -->
+                <Button Name="btnCustom" 
+                        Content="Кнопка с шаблоном" 
+                        Width="80" 
+                        Height="50" 
+                        Template="{DynamicResource customButtonTemplate}"
+                        Margin="10,0,0,0"/>
+            </StackPanel>
+
+            <!-- Кнопка для открытия второго окна -->
+            <Button Name="btnOpenSecondWindow" 
+                    Content="Открыть второе окно" 
+                    Width="200" 
+                    Height="35" 
+                    Margin="0,20,0,10"
+                    Click="btnOpenSecondWindow_Click"/>
+
+        </StackPanel>
+
+        <!-- Статусная панель -->
+        <StatusBar Grid.Row="3" Background="LightGray">
+            <StatusBarItem x:Name="stb1">
+                <TextBlock Text="Готово"/>
+            </StatusBarItem>
+            <StatusBarItem x:Name="stb2">
+                <TextBlock Text="Время: " x:Name="txtTime"/>
+            </StatusBarItem>
+            <StatusBarItem x:Name="stb3">
+                <Separator/>
+            </StatusBarItem>
+            <StatusBarItem x:Name="stb4">
+                <CheckBox x:Name="check" 
+                         Content="Показать детали" 
+                         Foreground="DarkBlue"/>
+            </StatusBarItem>
+        </StatusBar>
+
+    </Grid>
+</Window>
