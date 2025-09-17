@@ -1,74 +1,87 @@
-Выполнил Зинченко А.С.
+# README
 
-Для работы использовался:
-- [dotnet8-sdk](https://dotnet.microsoft.com/ru-ru/download/dotnet)
+**Выполнил:** Зинченко А.С. K4112C
 
-Для созданрия проектов использовать:
-```sh
-dotnet new <app from list> -n <name>
+Для работы использовался
+[dotnet8-sdk](https://dotnet.microsoft.com/ru-ru/download/dotnet)
+
+Создание проектов:
+```bash
+dotnet new <template> -n <ProjectName>
 ```
 
-Для билд запуска:
-```sh
+Сборка и запуск:
+```bash
 dotnet build
 dotnet run
 ```
 
-# Основные практические
+***
 
-1 Практическая:
-упражнение 1,2 - prac_1
-3 упражнение - WpfHelloNav
+## Практические работы
 
-2 Практическая:
-1,2 упражнение - prac_2
+Практические работы организованы в папках с префиксом `prac_` или соответствующими названиями проектов. Каждый проект содержит файлы, в которых реализованы упражнения каждой практики.
 
-3 Практическая:
-Упражнение 1 - WpfRoutedEvent_1
-Упражнение 2 - WpfRoutedEvent_2
-Упражнение 3 - prac_3 (форк 2 практики с созданием username.txt)
+- **Практическая 1**
+  Папка: `prac_1`
+  - viewmodel/, view/, model/
+  - _Упражнения 1 и 2_ находятся в проектах внутри этой папки
+- **Практическая 1 – упражнение 3**
+  Проект: `WpfHelloNav`
+  - файлы: `WpfHelloNav.csproj`, `Page1.xaml`, `Page2.xaml`, `MainWindow.xaml`
+- **Практическая 2**
+  Папка: `prac_2`
+  - файлы: `prac_2.csproj`, `MyWindow.xaml`, `MainWindow.xaml`
+- **Практическая 3**
+  Папка: `prac_3`
+  - файлы: `MainWindow.xaml`, `MainWindow.xaml.cs`, плюс `username.txt`
+- **Практическая 4**
+  Папка: `prac_4`
+  - форк практики 3, дополнительно файлы: `MainWindow.xaml`, `username.txt`
+- **Практическая 5**
+  Папка: `prac_5`
+  - форк практики 4, файлы: `MainWindow.xaml`, `CustomCommands.cs`
+- **Практическая 6**
+  Папка: `prac_6`
+  - файлы: `prac_6.csproj`, `MainWindow.xaml`, `MyWindow-final.xaml.cs`, `username.txt`, `CustomCommands.cs`
+- **Практическая 7**
+  Папка: `prac_7`
+  - файлы: `prac_7.csproj`, `MyWindow.xaml`, `MainWindow.xaml`
+- **Практическая 8**
+  Папка: `prac_8`
+  - форк практики 6, файлы: `prac_7.csproj`, `SecondWindow.xaml`, `MyDictionary.xaml`
+- **Практическая 9**
+  Папка: `prac_9`
+  - файлы: `prac_6.csproj`, `Student.cs`, `MyWindow.xaml`, `MainWindow.xaml`, `BoolToBrushConverter.cs`
+- **Практическая 10**
+  - `UserForms` (Exercise 1), `WpfUserControl` (Exercise 2)
+  - файлы: `UserForms.csproj`, `ShowNumberControl.xaml`, `WpfUserControl.csproj`
+- **Практическая 11**
+  - `WpfApplicationPolygon` (Polygon), `InkPad` (InkCanvas), `WpfApplicationChart` (диаграмма)
+- **Практическая 12**
+  Проект: `Param`
+  - файлы: `Param.csproj`, `MainWindow.xaml`, `Param`
 
-4 Практическая:
-Упражнение 1,2 - prac_4 (форк практики 3 упражнения 3)
+## Лабораторные работы WPF
 
-5 Практическая:
-Упражнение 1,2 - prac_5 (форк практики 4 (prac_4) с стилями и шаблонами)
+- **Лабораторная 1** — проект `lab_1`
+  - файлы: `lab_1.csproj`, `MainWindow.xaml`, `ExpenseReportPage.xaml`
+- **Лабораторная 2** — проект `lab_2`
+  - файлы: `lab_2.csproj`, `Person.cs`, `ExpenseItHome.xaml`
 
-6 Практическая:
-Упражнение 1,2 - prac_6
+## ASP.NET Core MVC
 
-7 Практическая:
-Упражнение 1,2 - prac_7
+- **WebMVCR1 (упр. 1–4)**
+  Папка: `WebMVCR1`
+  - файлы: `WebMVCR1.csproj`, `Program.cs`, `Controllers/`, `Views/`
+- **MvcCreditApp (упр. 5–8)**
+  Папка: `MvcCreditApp`
+  - файлы: `MvcCreditApp.csproj`, `Program.cs`, `Controllers/HomeController.cs`, `Models/Credit.cs`, `Models/Bid.cs`, `Data/CreditContext.cs`, `Views/`
+  - базы: `Identity.db`, `Credit.db`
 
-8 Практическая
-Упражнение 1,2 - prac_8 (форк 6)
+## Razor Pages
 
-9 Практическая:
-Упражнение 1,2 - prac_9
+- **WebAppCoreProduct**
+  Папка: `WebAppCoreProduct`
+  - файлы: `WebAppCoreProduct.csproj`, `Pages/Index.cshtml`, `Pages/Product.cshtml`, `_Layout.cshtml`, `_ViewStart.cshtml`, `_ViewImports.cshtml`
 
-10 Практическая:
-Упражнение 1 - UserForms
-Упражнение 2 - WpfUserControl
-
-11 Практическая:
-Упражнение 1 - WpfApplicationPolygon
-Упражнение 2 - InkPad
-Упражнение 3 - WpfApplicationChart
-
-12 практическая:
-Упражнение 1 -
-
-Лабораторная 1 - lab_1
-
-Лабораторная 2 - lab_2
-
-# Лабораторыне Asp.Net.Core
-
-Упражнение 1..4 - WebMVCR1
-Упражнение 5..8 - MvcCreditApp
-
-# Razor
-
- - WebAppCoreProduct
-
-#
